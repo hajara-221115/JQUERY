@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Lab - Concepts Implementation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        section { margin-bottom: 40px; border: 1px solid #ccc; padding: 20px; }
+        h2 { color: #333; }
+        .demo { margin: 10px 0; padding: 10px; background: #f9f9f9; }
+        button { margin: 5px; padding: 10px; }
+        input, select { margin: 5px; padding: 5px; }
+        .highlight { background-color: yellow; }
+        .box { width: 100px; height: 100px; background: blue; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>jQuery Concepts Lab</h1>
+
+    <!-- 1. jQuery Selectors -->
+    <section id="selectors">
+        <h2>1. jQuery Selectors</h2>
+        <div class="demo">
+            <h3>Basic Selectors</h3>
+            <p id="basic-p">Paragraph with ID</p>
+            <p class="basic-class">Paragraph with class</p>
+            <span>Span element</span>
+            <div>Div element</div>
+            <button onclick="demoBasicSelectors()">Test Basic Selectors</button>
+            <div id="basic-output"></div>
+        </div>
+        <div class="demo">
+            <h3>Hierarchy Selectors</h3>
+            <div id="parent">
+                <p>Child 1</p>
+                <p>Child 2</p>
+                <div>
+                    <p>Grandchild</p>
+                </div>
+            </div>
+            <p id="sibling1">Sibling 1</p>
+            <p id="sibling2">Sibling 2</p>
+            <p id="sibling3">Sibling 3</p>
+            <button onclick="demoHierarchySelectors()">Test Hierarchy Selectors</button>
+            <div id="hierarchy-output"></div>
+        </div>
+        <div class="demo">
+            <h3>Filter Selectors</h3>
+            <ul id="filter-list">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+                <li>Item 4</li>
+                <li>Item 5</li>
+            </ul>
+            <button onclick="demoFilterSelectors()">Test Filter Selectors</button>
+            <div id="filter-output"></div>
+        </div>
+        <div class="demo">
+            <h3>Attribute Selectors</h3>
+            <input type="text" name="attr1" value="test">
+            <input type="text" name="attr2" data-type="special">
+            <input type="text" name="attr3" value="prefix">
+            <input type="text" name="attr4" value="suffix">
+            <input type="text" name="attr5" value="contains">
+            <button onclick="demoAttributeSelectors()">Test Attribute Selectors</button>
+            <div id="attribute-output"></div>
+        </div>
+    </section>
+
+    <!-- 2. Attribute Methods -->
+    <section id="attributes">
+        <h2>2. Attribute Methods</h2>
+        <div class="demo">
+            <img id="image" src="https://via.placeholder.com/100" alt="Image">
+            <button onclick="changeImageSrc()">Change Image Source</button>
+        </div>
+        <div class="demo">
+            <input type="checkbox" id="checkbox"> Checkbox
+            <button onclick="toggleCheckbox()">Enable/Disable Checkbox</button>
+        </div>
+        <div class="demo">
+            <input type="text" id="input-val" value="Default Value">
+            <button onclick="getInputValue()">Get Input Value</button>
+            <div id="value-output"></div>
+        </div>
+    </section>
+
+    <!-- 3. Event Handling Methods -->
+    <section id="events">
+        <h2>3. Event Handling Methods</h2>
+        <div class="demo">
+            <h3>Mouse Events</h3>
+            <button id="click-btn">Click Me</button>
+            <button id="dblclick-btn">Double Click Me</button>
+            <div id="hover-div" style="width: 100px; height: 100px; background: red;"></div>
+            <div id="mouse-events-output"></div>
+        </div>
+        <div class="demo">
+            <h3>Keyboard Events</h3>
+            <input type="text" id="keyboard-input">
+            <div id="keyboard-output"></div>
+        </div>
+        <div class="demo">
+            <h3>Form Events</h3>
+            <form id="test-form">
+                <input type="text" id="form-input">
+                <select id="form-select">
+                    <option value="1">Option 1</option>
+                    <option value="2">Option 2</option>
+                </select>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="form-output"></div>
+        </div>
+        <div class="demo">
+            <h3>General Event Methods</h3>
+            <button id="on-btn">ON Event Button</button>
+            <button onclick="removeOnEvent()">Remove ON Event</button>
+            <div id="on-output"></div>
+        </div>
+    </section>
+
+    <!-- 4. Style Manipulation Methods -->
+    <section id="styles">
+        <h2>4. Style Manipulation Methods</h2>
+        <div class="demo">
+            <p id="color-p">Change my color</p>
+            <button onclick="changeColor()">Change Color</button>
+        </div>
+        <div class="demo">
+            <p id="class-p">Add/Remove Class</p>
+            <button onclick="addHighlight()">Add Highlight</button>
+            <button onclick="removeHighlight()">Remove Highlight</button>
+            <button onclick="toggleHighlight()">Toggle Highlight</button>
+        </div>
+        <div class="demo">
+            <div id="theme-div">Toggle Theme</div>
+            <button onclick="toggleTheme()">Toggle Theme</button>
+        </div>
+    </section>
+
+    <!-- 5. DOM Traversing Methods -->
+    <section id="traversing">
+        <h2>5. DOM Traversing Methods</h2>
+        <div class="demo">
+            <div id="traverse-parent">
+                <p>Parent</p>
+                <div id="child1">
+                    <span>Child 1</span>
+                    <ul>
+                        <li>Grandchild 1</li>
+                        <li>Grandchild 2</li>
+                    </ul>
+                </div>
+                <div id="child2">
+                    <span>Child 2</span>
+                </div>
+            </div>
+            <button onclick="demoTraversing()">Test Traversing</button>
+            <div id="traverse-output"></div>
+        </div>
+    </section>
+
+    <!-- 6. jQuery Effects -->
+    <section id="effects">
+        <h2>6. jQuery Effects</h2>
+        <div class="demo">
+            <div id="basic-effect" class="box"></div>
+            <button onclick="showBox()">Show</button>
+            <button onclick="hideBox()">Hide</button>
+            <button onclick="toggleBox()">Toggle</button>
+        </div>
+        <div class="demo">
+            <div id="fade-effect" class="box"></div>
+            <button onclick="fadeInBox()">Fade In</button>
+            <button onclick="fadeOutBox()">Fade Out</button>
+            <button onclick="fadeToggleBox()">Fade Toggle</button>
+            <button onclick="fadeToBox()">Fade To 0.5</button>
+        </div>
+        <div class="demo">
+            <div id="slide-effect" class="box"></div>
+            <button onclick="slideDownBox()">Slide Down</button>
+            <button onclick="slideUpBox()">Slide Up</button>
+            <button onclick="slideToggleBox()">Slide Toggle</button>
+        </div>
+        <div class="demo">
+            <div id="animate-box" class="box"></div>
+            <button onclick="animateBox()">Animate</button>
+        </div>
+    </section>
+
+    <!-- 7. Animation Control Methods -->
+    <section id="animation-control">
+        <h2>7. Animation Control Methods</h2>
+        <div class="demo">
+            <div id="control-box" class="box"></div>
+            <button onclick="startAnimations()">Start Animations</button>
+            <button onclick="stopAnimations()">Stop</button>
+            <button onclick="finishAnimations()">Finish</button>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // 1. jQuery Selectors
+        function demoBasicSelectors() {
+            $("#basic-output").html("");
+            $("#basic-output").append("<p>$('p'): " + $("p").length + " elements</p>");
+            $("#basic-output").append("<p>$('#basic-p'): " + $("#basic-p").text() + "</p>");
+            $("#basic-output").append("<p>$('.basic-class'): " + $(".basic-class").text() + "</p>");
+            $("#basic-output").append("<p>$('span,div'): " + $("span,div").length + " elements</p>");
+        }
+
+        function demoHierarchySelectors() {
+            $("#hierarchy-output").html("");
+            $("#hierarchy-output").append("<p>$('#parent p'): " + $("#parent p").length + " elements</p>");
+            $("#hierarchy-output").append("<p>$('#parent > p'): " + $("#parent > p").length + " elements</p>");
+            $("#hierarchy-output").append("<p>$('#sibling1 + p'): " + $("#sibling1 + p").text() + "</p>");
+            $("#hierarchy-output").append("<p>$('#sibling1 ~ p'): " + $("#sibling1 ~ p").length + " elements</p>");
+        }
+
+        function demoFilterSelectors() {
+            $("#filter-output").html("");
+            $("#filter-output").append("<p>:first: " + $("#filter-list li:first").text() + "</p>");
+            $("#filter-output").append("<p>:last: " + $("#filter-list li:last").text() + "</p>");
+            $("#filter-output").append("<p>:eq(2): " + $("#filter-list li:eq(2)").text() + "</p>");
+            $("#filter-output").append("<p>:even: " + $("#filter-list li:even").length + " elements</p>");
+            $("#filter-output").append("<p>:odd: " + $("#filter-list li:odd").length + " elements</p>");
+            $("#filter-output").append("<p>:not(:first): " + $("#filter-list li:not(:first)").length + " elements</p>");
+        }
+
+        function demoAttributeSelectors() {
+            $("#attribute-output").html("");
+            $("#attribute-output").append("<p>$('[type]'): " + $("[type]").length + " elements</p>");
+            $("#attribute-output").append("<p>$('[name=attr1]'): " + $("[name=attr1]").val() + "</p>");
+            $("#attribute-output").append("<p>$('[value^=prefix]'): " + $("[value^=prefix]").length + " elements</p>");
+            $("#attribute-output").append("<p>$('[value$=suffix]'): " + $("[value$=suffix]").length + " elements</p>");
+            $("#attribute-output").append("<p>$('[value*=contains]'): " + $("[value*=contains]").length + " elements</p>");
+        }
+
+        // 2. Attribute Methods
+        function changeImageSrc() {
+            $("#image").attr("src", "https://via.placeholder.com/150");
+        }
+
+        function toggleCheckbox() {
+            if ($("#checkbox").prop("disabled")) {
+                $("#checkbox").prop("disabled", false);
+            } else {
+                $("#checkbox").prop("disabled", true);
+            }
+        }
+
+        function getInputValue() {
+            $("#value-output").text("Value: " + $("#input-val").val());
+        }
+
+        // 3. Event Handling Methods
+        $(document).ready(function() {
+            $("#click-btn").click(function() {
+                $("#mouse-events-output").append("<p>Clicked!</p>");
+            });
+
+            $("#dblclick-btn").dblclick(function() {
+                $("#mouse-events-output").append("<p>Double Clicked!</p>");
+            });
+
+            $("#hover-div").mouseenter(function() {
+                $(this).css("background", "green");
+            }).mouseleave(function() {
+                $(this).css("background", "red");
+            });
+
+            $("#keyboard-input").keypress(function(e) {
+                $("#keyboard-output").text("Key pressed: " + e.which);
+            }).keydown(function(e) {
+                $("#keyboard-output").append(" (Key down: " + e.which + ")");
+            }).keyup(function(e) {
+                $("#keyboard-output").append(" (Key up: " + e.which + ")");
+            });
+
+            $("#test-form").submit(function(e) {
+                e.preventDefault();
+                $("#form-output").text("Form submitted");
+            });
+
+            $("#form-input").focus(function() {
+                $(this).css("background", "yellow");
+            }).blur(function() {
+                $(this).css("background", "white");
+            });
+
+            $("#form-select").change(function() {
+                $("#form-output").text("Selected: " + $(this).val());
+            });
+
+            $("#on-btn").on("click", function() {
+                $("#on-output").append("<p>ON event triggered</p>");
+            });
+        });
+
+        function removeOnEvent() {
+            $("#on-btn").off("click");
+            $("#on-output").append("<p>ON event removed</p>");
+        }
+
+        // 4. Style Manipulation Methods
+        function changeColor() {
+            $("#color-p").css("color", "blue");
+        }
+
+        function addHighlight() {
+            $("#class-p").addClass("highlight");
+        }
+
+        function removeHighlight() {
+            $("#class-p").removeClass("highlight");
+        }
+
+        function toggleHighlight() {
+            $("#class-p").toggleClass("highlight");
+        }
+
+        function toggleTheme() {
+            $("#theme-div").toggleClass("dark-theme");
+        }
+
+        // 5. DOM Traversing Methods
+        function demoTraversing() {
+            $("#traverse-output").html("");
+            $("#traverse-output").append("<p>parent(): " + $("#child1").parent().prop("tagName") + "</p>");
+            $("#traverse-output").append("<p>parents(): " + $("#child1").parents().length + " elements</p>");
+            $("#traverse-output").append("<p>parentsUntil(): " + $("#child1 span").parentsUntil("#traverse-parent").length + " elements</p>");
+            $("#traverse-output").append("<p>children(): " + $("#traverse-parent").children().length + " elements</p>");
+            $("#traverse-output").append("<p>find(): " + $("#traverse-parent").find("li").length + " elements</p>");
+            $("#traverse-output").append("<p>siblings(): " + $("#child1").siblings().length + " elements</p>");
+            $("#traverse-output").append("<p>next(): " + $("#child1").next().prop("id") + "</p>");
+            $("#traverse-output").append("<p>nextAll(): " + $("#child1").nextAll().length + " elements</p>");
+            $("#traverse-output").append("<p>prev(): " + $("#child2").prev().prop("id") + "</p>");
+            $("#traverse-output").append("<p>prevAll(): " + $("#child2").prevAll().length + " elements</p>");
+            $("#traverse-output").append("<p>first(): " + $("#traverse-parent div").first().prop("id") + "</p>");
+            $("#traverse-output").append("<p>last(): " + $("#traverse-parent div").last().prop("id") + "</p>");
+            $("#traverse-output").append("<p>eq(1): " + $("#traverse-parent div").eq(1).prop("id") + "</p>");
+            $("#traverse-output").append("<p>filter(): " + $("#traverse-parent div").filter("#child1").length + " elements</p>");
+            $("#traverse-output").append("<p>not(): " + $("#traverse-parent div").not("#child1").length + " elements</p>");
+        }
+
+        // 6. jQuery Effects
+        function showBox() {
+            $("#basic-effect").show();
+        }
+
+        function hideBox() {
+            $("#basic-effect").hide();
+        }
+
+        function toggleBox() {
+            $("#basic-effect").toggle();
+        }
+
+        function fadeInBox() {
+            $("#fade-effect").fadeIn();
+        }
+
+        function fadeOutBox() {
+            $("#fade-effect").fadeOut();
+        }
+
+        function fadeToggleBox() {
+            $("#fade-effect").fadeToggle();
+        }
+
+        function fadeToBox() {
+            $("#fade-effect").fadeTo("slow", 0.5);
+        }
+
+        function slideDownBox() {
+            $("#slide-effect").slideDown();
+        }
+
+        function slideUpBox() {
+            $("#slide-effect").slideUp();
+        }
+
+        function slideToggleBox() {
+            $("#slide-effect").slideToggle();
+        }
+
+        function animateBox() {
+            $("#animate-box").animate({
+                left: '250px',
+                opacity: '0.5',
+                width: '150px',
+                height: '150px'
+            }, 1000);
+        }
+
+        // 7. Animation Control Methods
+        function startAnimations() {
+            $("#control-box").animate({left: '100px'}, 1000)
+                            .animate({top: '100px'}, 1000)
+                            .animate({left: '0px'}, 1000)
+                            .animate({top: '0px'}, 1000);
+        }
+
+        function stopAnimations() {
+            $("#control-box").stop();
+        }
+
+        function finishAnimations() {
+            $("#control-box").finish();
+        }
+    </script>
+</body>
+</html>
